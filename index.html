@@ -44,11 +44,11 @@ main{position:relative;z-index:1}.hero{min-height:100svh;display:flex;flex-direc
 </section>
 <section>
   <div class="section-kicker">Little moments, big meaning</div><h2>Our Memories</h2>
-  <p class="subtitle" style="margin:auto">Tap each frame to add a photo you love. These spaces are yours to fill.</p>
+  <p class="subtitle" style="margin:auto">Three moments that mean a little more because they are ours.</p>
   <div class="gallery">
-    <label class="photo"><span>＋ Add your favorite memory</span><input type="file" accept="image/*" data-photo="0"></label>
-    <label class="photo"><span>＋ A moment worth keeping</span><input type="file" accept="image/*" data-photo="1"></label>
-    <label class="photo"><span>＋ One more beautiful memory</span><input type="file" accept="image/*" data-photo="2"></label>
+    <div class="photo"><img src="assets/memory-1.jpg" alt="A favorite memory with my love"></div>
+    <div class="photo"><img src="assets/memory-3.jpg" alt="A moment worth keeping"></div>
+    <div class="photo"><img src="assets/memory-4.jpg" alt="Another beautiful memory"></div>
   </div>
 </section>
 <section>
@@ -58,7 +58,7 @@ main{position:relative;z-index:1}.hero{min-height:100svh;display:flex;flex-direc
 </section>
 <section>
   <div class="section-kicker">Press play when you're ready</div><h2>Our Song ♫</h2>
-  <div class="music-panel"><p>Choose an audio file saved on your phone. Music starts only after you press play.</p><input type="file" id="musicFile" accept="audio/*"><br><br><audio id="player" controls style="width:100%"></audio></div>
+  <div class="music-panel"><p>Kabisado — IV of Spades</p><audio id="player" controls preload="metadata" style="width:100%"><source src="assets/our-song.mp3" type="audio/mpeg"></audio></div>
 </section>
 <div class="footer">Made with love for the year ahead · 2027 ♡</div>
 </div>
@@ -66,8 +66,6 @@ main{position:relative;z-index:1}.hero{min-height:100svh;display:flex;flex-direc
 <script>
 const openBtn=document.getElementById('openLetter'),content=document.getElementById('content');
 openBtn.addEventListener('click',()=>{if(openBtn.classList.contains('opened'))return;openBtn.classList.add('opened');content.classList.remove('hidden');content.classList.add('fade-in');setTimeout(()=>content.scrollIntoView({behavior:'smooth'}),900);for(let i=0;i<32;i++){const s=document.createElement('i');s.className='spark';s.style.left=Math.random()*100+'vw';s.style.bottom='0';s.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4000)}});
-document.querySelectorAll('[data-photo]').forEach(input=>input.addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const label=e.target.closest('.photo');let img=label.querySelector('img');if(!img){img=document.createElement('img');label.appendChild(img)}img.src=URL.createObjectURL(file);label.querySelector('span').textContent='Photo added ♡'}));
-const music=document.getElementById('musicFile'),player=document.getElementById('player');music.addEventListener('change',e=>{const f=e.target.files[0];if(f){player.src=URL.createObjectURL(f);player.play().catch(()=>{});}});
 </script>
 </body>
 </html>
